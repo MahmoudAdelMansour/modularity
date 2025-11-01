@@ -1,0 +1,16 @@
+<?php
+
+namespace Modules\Order\Providers;
+
+use Illuminate\Support\ServiceProvider;
+
+class OrderServiceProvider extends ServiceProvider
+{
+    public function boot()
+    {
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        $this->mergeConfigFrom(__DIR__.'/../config/config.php', 'order');
+        $this->app->register(RouterServiceProvider::class);
+    }
+
+}
